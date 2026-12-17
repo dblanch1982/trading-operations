@@ -1,6 +1,7 @@
 package com.trading.mcp.operations.model;
 
 import java.time.Instant;
+import java.math.BigDecimal;
 import java.util.UUID;
 
 import jakarta.persistence.Column;
@@ -33,11 +34,11 @@ public class TradingOperation {
     @Column(name = "side", nullable = false)
     private OrderSide side;
 
-    @Column(name = "quantity", nullable = false)
-    private double quantity;
+    @Column(name = "quantity", nullable = false, precision = 19, scale = 8)
+    private BigDecimal quantity;
 
-    @Column(name = "price", nullable = false)
-    private double price;
+    @Column(name = "price", nullable = false, precision = 19, scale = 8)
+    private BigDecimal price;
 
     @Column(name = "timestamp", nullable = false)
     private Instant timestamp;
@@ -53,10 +54,10 @@ public class TradingOperation {
     public OrderSide getSide() {
         return side;
     }   
-    public double getQuantity() {
+    public BigDecimal getQuantity() {
         return quantity;
     }       
-    public double getPrice() {  
+    public BigDecimal getPrice() {  
         return price;
     } 
     public Instant getTimestamp() {

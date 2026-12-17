@@ -25,7 +25,7 @@ jobs:
         run: |
           ready=false
           for attempt in $(seq 1 60); do
-            if curl --fail --silent http://localhost:8080/ >/dev/null; then
+            if curl --fail --silent http://localhost:8080/api/operations >/dev/null; then
               ready=true
               break
             fi
@@ -36,8 +36,6 @@ jobs:
             docker compose logs
             exit 1
           fi
-
-          curl --fail --silent http://localhost:8080/api/operations >/dev/null
 
       - name: Show application logs on failure
         if: failure()

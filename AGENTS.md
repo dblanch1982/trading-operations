@@ -4,8 +4,7 @@
 
 - Java 25 / Spring Boot Maven WAR application; versions and dependencies are defined in `pom.xml`.
 - Main code is under `src/main/java/com/trading/mcp/operations`.
-- Thymeleaf page: `OperationPageController` serves `/` using `templates/index.html`.
-- REST API: `OperationController` provides `GET` and `POST /api/operations` and `DELETE /api/operations/{id}`.
+- REST API: `OperationController` provides `GET /api/operations`, `GET /api/operations/{id}`, `POST /api/operations`, and `DELETE /api/operations/{id}`.
 - MCP server uses Streamable HTTP and exposes read-only `list_operations` and `get_operation` tools through `OperationMcpTools`.
 - `OperationService` persists and reads operations through `OperationRepository`; it does not place or simulate broker orders.
 - `TradingOperation` is the JPA entity. Keep its persistence mapping and repository tests consistent when changing fields.
@@ -27,7 +26,6 @@ Run the relevant checks from the repository root:
 .\mvnw.cmd test
 docker compose config --quiet
 docker compose up --build --detach
-curl.exe --fail http://localhost:8080/
 curl.exe --fail http://localhost:8080/api/operations
 ```
 

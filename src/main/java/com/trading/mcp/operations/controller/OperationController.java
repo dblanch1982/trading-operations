@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.trading.mcp.operations.dto.OperationDto;
 import com.trading.mcp.operations.service.OperationService;
 
+import jakarta.validation.Valid;
+
 @RestController
 public class OperationController {
 
@@ -29,8 +31,16 @@ public class OperationController {
         return operationService.getAllOperations();
     }
 
+    @GetMapping("/api/operations/{id}")
+    public ResponseEntity<OperationDto> getOperation(@PathVariable UUID id) {
+        OperationDto operation = operationService.getOperationById(id);
+        return operation == null
+                ? ResponseEntity.notFound().build()
+                : ResponseEntity.ok(operation);
+    }
+
     @PostMapping("/api/operations")
-    public ResponseEntity<Void> saveOperation(@RequestBody OperationDto operation) {
+    public ResponseEntity<Void> saveOperation(@Valid @RequestBody OperationDto operation) {
         operationService.saveOperation(operation);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }

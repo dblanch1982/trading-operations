@@ -3,6 +3,7 @@ package com.trading.mcp.operations.repository;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.time.Instant;
+import java.math.BigDecimal;
 import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
@@ -25,8 +26,8 @@ class OperationRepositoryTest {
                 id,
                 "AAPL",
                 OrderSide.BUY,
-                2.0,
-                150.0,
+                BigDecimal.valueOf(2),
+                BigDecimal.valueOf(150),
                 Instant.parse("2026-01-01T10:00:00Z"));
 
         operationRepository.saveAndFlush(operation);

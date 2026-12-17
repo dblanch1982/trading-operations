@@ -7,6 +7,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.time.Instant;
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
@@ -65,8 +66,8 @@ class OperationMcpToolsTest {
                 UUID.randomUUID(),
                 "AAPL",
                 OrderSide.BUY,
-                2.0,
-                150.0,
+                BigDecimal.valueOf(2),
+                BigDecimal.valueOf(150),
                 Instant.parse("2026-01-01T10:00:00Z"));
     }
 }

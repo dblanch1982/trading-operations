@@ -3,9 +3,9 @@ package com.trading.mcp.operations;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
 import java.time.Instant;
+import java.math.BigDecimal;
 import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
@@ -32,19 +32,18 @@ class OperationsApplicationTests {
 
 	@Test
 	@Transactional
-	void startsAndRendersPersistedOperationsOnOverviewPage() throws Exception {
+	void listsPersistedOperationsThroughApi() throws Exception {
 		operationRepository.saveAndFlush(new TradingOperation(
 				UUID.randomUUID(),
 				"AAPL",
 				OrderSide.BUY,
-				2.0,
-				150.0,
+				BigDecimal.valueOf(2),
+				BigDecimal.valueOf(150),
 				Instant.parse("2026-01-01T10:00:00Z")));
 
 		MockMvc mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
-		MvcResult result = mockMvc.perform(get("/"))
+		MvcResult result = mockMvc.perform(get("/api/operations"))
 				.andExpect(status().isOk())
-				.andExpect(view().name("index"))
 				.andReturn();
 
 		assertTrue(result.getResponse().getContentAsString().contains("AAPL"));

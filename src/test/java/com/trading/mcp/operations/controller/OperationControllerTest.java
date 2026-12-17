@@ -39,6 +39,30 @@ class OperationControllerTest {
     }
 
     @Test
+    void getOperationDelegatesToServiceById() {
+        UUID id = UUID.randomUUID();
+        OperationDto operation = mock(OperationDto.class);
+        when(operationService.getOperationById(id)).thenReturn(operation);
+
+        ResponseEntity<OperationDto> response = operationController.getOperation(id);
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals(operation, response.getBody());
+        verify(operationService).getOperationById(id);
+    }
+
+    @Test
+    void getOperationReturnsNotFoundWhenMissing() {
+        UUID id = UUID.randomUUID();
+        when(operationService.getOperationById(id)).thenReturn(null);
+
+        ResponseEntity<OperationDto> response = operationController.getOperation(id);
+
+        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
+        verify(operationService).getOperationById(id);
+    }
+
+    @Test
     void saveOperationDelegatesToServiceAndReturnsCreated() {
         OperationDto operation = mock(OperationDto.class);
 
